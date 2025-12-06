@@ -1,8 +1,9 @@
 from flask import Flask, render_template, request, jsonify
 from repository import NoteRepository
 import html
+import os
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=os.path.dirname(os.path.abspath(__file__)))
 repo = NoteRepository()
 
 @app.route('/')
