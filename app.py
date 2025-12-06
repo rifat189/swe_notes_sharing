@@ -1,14 +1,18 @@
-from flask import Flask, render_template, request, jsonify
-from repository import NoteRepository
-import html
 import os
+import html
+from flask import Flask, render_template_string, request, jsonify
+from repository import NoteRepository
 
-app = Flask(__name__, template_folder=os.path.dirname(os.path.abspath(__file__)))
+app = Flask(__name__)
 repo = NoteRepository()
+
+# Load index.html from root folder
+with open('index.html', 'r') as f:
+    index_template = f.read()
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    return render_template_string(index_template)
 
 @app.route('/api/notes', methods=['GET'])
 def api_get_notes():
@@ -39,4 +43,5 @@ def api_delete_note(note_id):
     return jsonify({'detail': 'not found'}), 404
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port, debug=False)
