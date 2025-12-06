@@ -31,10 +31,6 @@ wheels/
 *.swo
 *~
 
-# OS
-.DS_Store
-Thumbs.db
-
 # Flask
 instance/
 .webassets-cache
