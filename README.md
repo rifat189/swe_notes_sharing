@@ -28,14 +28,14 @@ A simple, modern web application for sharing short notes without requiring login
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/note-sharing.git
-cd note-sharing
+git clone https://github.com/rifat189/note_sharing_swe.git
+cd note_sharing_swe
 ```
 
 2. Install dependencies:
 
 ```bash
-pip install flask
+pip install -r requirements.txt
 ```
 
 3. Run the application:
@@ -53,13 +53,14 @@ http://localhost:5000
 ## Project Structure
 
 ```
-note-sharing/
+note_sharing_swe/
 ├── app.py                 # Flask application
 ├── repository.py          # Note repository (Singleton)
 ├── static/
 │   └── style.css         # Stylesheet
 ├── templates/
 │   └── index.html        # HTML template
+├── requirements.txt      # Python dependencies
 ├── README.md             # This file
 └── .gitignore           # Git ignore file
 ```
@@ -113,8 +114,8 @@ MIT License - feel free to use this project for any purpose.
 
 ## Author
 
-Created for CSE 3106 SE Lab
+Created for CSE 3106 SE Lab by **Rifat189**
 
 ---
 
-Made with ❤️ by Your Name
+Made with ❤️
