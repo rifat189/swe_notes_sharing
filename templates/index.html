@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student Notes</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="card">
+      <h1>📝 Student Notes Share</h1>
+      <p class="lead">
+        Add short notes (max 300 characters). No login required.
+      </p>
+
+      <form id="noteForm" onsubmit="return false;">
+        <textarea
+          id="noteText"
+          maxlength="300"
+          placeholder="Write a note..."
+        ></textarea>
+        <div class="side">
+          <button id="addBtn">Add Note</button>
+          <small class="meta"
+            >Characters left: <span id="charsLeft">300</span></small
+          >
+        </div>
+      </form>
+
+      <div id="notesContainer" class="notes"></div>
+      <div id="empty" class="empty" style="display: none">
+        📚 No notes yet — add one above.
+      </div>
+    </div>
+
+    <script>
+      async function fetchNotes() {
+        const res = await fetch("/api/notes");
+        const notes = await res.json();
+        const container = document.getElementById("notesContainer");
+        container.innerHTML = "";
+        document.getElementById("empty").style.display =
+          notes.length === 0 ? "block" : "none";
+
+        notes.forEach((n) => {
+          const el = document.createElement("div");
+          el.className = "note";
+          el.innerHTML = `<p>${n.text}</p>`;
+
+          const actions = document.createElement("div");
+          actions.className = "actions";
+          const del = document.createElement("button");
+          del.textContent = "Delete";
+          del.className = "delBtn";
+          del.onclick = async () => {
+            if (!confirm("Delete this note?")) return;
+            const r = await fetch("/api/notes/" + n.id, { method: "DELETE" });
+            if (r.status === 200) fetchNotes();
+            else alert("Failed to delete");
+          };
+
+          actions.appendChild(del);
+          el.appendChild(actions);
+          container.appendChild(el);
+        });
+      }
+
+      document.getElementById("noteText").addEventListener("input", (e) => {
+        document.getElementById("charsLeft").textContent =
+          300 - e.target.value.length;
+      });
+
+      document.getElementById("addBtn").addEventListener("click", async () => {
+        const ta = document.getElementById("noteText");
+        const text = ta.value.trim();
+        if (text.length === 0) {
+          alert("Enter some text");
+          return;
+        }
+
+        const btn = document.getElementById("addBtn");
+        btn.disabled = true;
+        btn.textContent = "Adding...";
+
+        const res = await fetch("/api/notes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text }),
+        });
+
+        if (res.status === 201) {
+          ta.value = "";
+          document.getElementById("charsLeft").textContent = 300;
+          fetchNotes();
+        } else {
+          const body = await res.json();
+          alert(body.detail || "Failed to add note");
+        }
+
+        btn.disabled = false;
+        btn.textContent = "Add Note";
+      });
+
+      fetchNotes();
+    </script>
+  </body>
+</html>
