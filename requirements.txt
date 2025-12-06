@@ -1,3 +1,4 @@
 <!-- filepath: d:\Academic\CSE Lab\SemesterWise\3-2\CSE 3106 SE\note-sharing\requirements.txt -->
 Flask==2.3.3
 Werkzeug==2.3.7
+gunicorn==21.2.0
